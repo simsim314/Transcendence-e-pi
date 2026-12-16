@@ -1,0 +1,1532 @@
+% Compile with pdfLaTeX until the references settle. The bibliography is inline.
+\documentclass[11pt,a4paper,twoside]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype,booktabs,needspace}
+\usepackage[inner=26mm,outer=26mm,top=26mm,bottom=25mm,headheight=15pt,
+            headsep=14pt,footskip=28pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={An elementary proof of the transcendence of e\string^a pi\string^b
+for rational exponents},
+  pdfauthor={Michael Simkin},
+  pdfsubject={An introduction to transcendence theory and modular forms for advanced undergraduates},
+  pdfkeywords={transcendence theory, modular forms, Eisenstein series, auxiliary functions}}
+\renewcommand{\ttdefault}{lmtt}
+\linespread{1.04}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0pt plus .6pt}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\jot}{3pt}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[CE]{\small\textsc{Michael Simkin}}
+\fancyhead[CO]{\small\textsc{\nouppercase{\leftmark}}}
+\fancyhead[LE,RO]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{ink}{RGB}{22,69,89}
+\definecolor{accent}{RGB}{143,65,25}
+\newcommand{\running}[1]{\markboth{#1}{#1}}
+\renewcommand{\sectionmark}[1]{}
+\newcommand{\stage}[2]{\section{#1}\running{#2}}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1}{#2}\section*{#1}\running{#1}}
+\newcommand{\aim}[1]{\par\noindent\textcolor{ink}{\textbf{Goal.}}\enspace #1\par}
+\newcommand{\subgoal}[1]{\par\phantomsection\pdfbookmark[2]{#1}{detail\thepage}\addvspace{.3\baselineskip}{\noindent\large\bfseries #1\par}\nobreak\smallskip}
+\newcommand{\result}[1]{\par\addvspace{.75\baselineskip}\noindent
+  {\color{ink}\rule[.25ex]{1.4em}{.85pt}\enspace\textbf{What we have.}}\enspace #1\par}
+\newcommand{\guide}[2]{\par\addvspace{.62\baselineskip}\noindent
+  \textbf{\textcolor{ink}{#1.}}\enspace #2\par}
+\newtheorem*{mainthm}{Theorem}
+\newtheorem{lemma}{Lemma}
+
+\newtheorem{proposition}[lemma]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathfrak H}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\wt}{\widehat}
+\newcommand{\topic}[1]{\par\addvspace{.78\baselineskip}\Needspace{3.4\baselineskip}%
+  \noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\question}[1]{\par\addvspace{.78\baselineskip}\Needspace{3.4\baselineskip}%
+  \noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\parthead}[1]{\par\Needspace{5\baselineskip}\section{#1}}
+\newcommand{\papername}{An elementary proof of the transcendence\\
+  of \(e^a\pi^b\) for rational exponents}
+\title{\papername}
+\author{Michael Simkin}
+\date{December 16, 2026}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\fontsize{18}{23}\selectfont\bfseries\boldmath\@title\par}
+    \vspace{5pt}
+    {\large\itshape From one integer derivative to an array of coefficients\par}
+    \vspace{11pt}
+    {\large\@author\par}
+    \vspace{2pt}
+    {\small Independent Researcher, Tbilisi, Georgia\par}
+    \vspace{6pt}
+    {\small\@date\par}
+  \end{center}\vspace{2pt}}
+\makeatother
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+We give an elementary proof that $e^a\pi^b$ is transcendental for rational
+$a,b$ with $(a,b)\ne(0,0)$. This includes $e\pi$, $e/\pi$ and $\pi/e$.
+The proof assumes undergraduate algebra and a first course in complex analysis.
+
+We begin with a proof for $e$ in which a nonzero integer derivative is
+forced to have absolute value less than one. For $\pi e^\lambda$ with $\lambda$ rational, the
+integers form an array of power series coefficients. We first bound how
+many initial columns can vanish. We then show that algebraicity would
+force more columns to vanish than this bound permits. The transformation
+laws of three Eisenstein series, derived here, connect the two arguments.
+
+The theorem follows from a stronger recent result. We claim no novelty
+for the theorem itself. Our contribution is an elementary proof designed
+to give advanced undergraduates a hands-on introduction to transcendence
+theory and modular forms.
+\end{abstract}
+
+\begin{center}
+\small\textit{2020 Mathematics Subject Classification.} 11J81.\\
+\textit{Keywords.} Transcendence theory, modular forms, Eisenstein series, auxiliary functions.
+\end{center}
+
+\pdfbookmark[1]{Introduction}{intro}
+\section*{Introduction}
+In 1873 Hermite~\cite{Hermite} proved that \(e\) is transcendental.
+In 1882 Lindemann~\cite{Lindemann} proved the same for \(\pi\).
+Hermite's result already implies that at least one of \(e\pi\) and
+\(e/\pi\) is transcendental, since their product is \(e^2\).
+Settling the two cases separately proved much harder.
+
+In 1996 Nesterenko~\cite{Nesterenko} proved that \(\pi\) and
+\(e^\pi\) are algebraically independent. In other words, no nonzero
+polynomial with rational coefficients vanishes at \((\pi,e^\pi)\).
+Yet even the irrationality of the product \(e\pi\) was still open
+when Waldschmidt~\cite[p.~38]{Waldschmidt} surveyed the subject in 2005.
+Demailly~\cite[p.~5]{Demailly} recorded the same question for
+\(e/\pi\) in 2010.
+
+\begin{mainthm}
+Let \(a,b\in\Q\) with \((a,b)\ne(0,0)\). Then \(e^a\pi^b\) is
+transcendental over \(\Q\). In particular, \(e\pi\), \(e/\pi\), and
+\(\pi/e\) are transcendental.
+\end{mainthm}
+
+The stronger result that \(e\) and \(\pi\) are algebraically independent
+is reported in OpenAI's December 2026 preprint on Schanuel's
+conjecture~\cite{Schanuel}. It implies the theorem by clearing
+denominators and negative powers. Its proof draws on recent advances in the theory of periods
+and \(2\)-adic monodromy at the frontier of arithmetic geometry.
+
+Our proof starts from the definition. A number is algebraic if it is
+a root of a nonzero polynomial with rational coefficients, and
+transcendental otherwise. All the properties
+of modular forms used below are proved in the text and its two appendices.
+Neither algebraic independence result enters the argument.
+
+\clearpage
+
+\head{What would prove the theorem?}{plan}
+
+\topic{Reduction to two cases}
+We take real powers of positive numbers. When \(b\ne0\) we have
+\(e^a\pi^b=x^b\) with \(x=\pi e^\lambda\) and \(\lambda=a/b\).
+When \(b=0\) we use \(e\) alone. In both cases a nonzero rational power
+of a transcendental \(y>0\) is transcendental. Indeed, if \(y^{p/q}\)
+were algebraic with \(p,q\in\Z\), \(p\ne0\), \(q>0\), then so would
+\(y^{|p|}\). Substituting \(X^{|p|}\) into a nonzero rational polynomial
+annihilating \(y^{|p|}\) gives one annihilating \(y\).
+
+Hermite's theorem leaves at most one possible exception. If
+\(\pi e^\lambda\) and \(\pi e^\mu\) were both algebraic for distinct
+rational \(\lambda,\mu\), their quotient \(e^{\lambda-\mu}\) would be
+algebraic, forcing \(e\) to be algebraic. We must rule out even one
+exception.
+
+\question{Why look for zeros?}
+Suppose someone hands us a nonzero polynomial of degree at most
+\(D\) and claims it has a zero of order \(D+1\) at the origin.
+That would make all the coefficients of \(1,t,\ldots,t^D\) vanish.
+There would be nothing left of the polynomial.
+
+We will use functions with infinitely many terms. So we have two jobs.
+For the family we choose, we need a substitute for the degree bound.
+Then, assuming algebraicity, we must construct a member of the family
+that exceeds this bound.
+
+\question{How can an estimate produce an exact zero?}
+Suppose the first nonzero term of a power series with integer
+coefficients is \(a_m q^m\). Dividing by \(q^m\) gives a function
+whose value at the origin is \(a_m\). If its absolute value is less than one on
+a circle about zero inside the disk of convergence, the maximum
+principle gives
+\[
+             1\le |a_m|<1 .
+\]
+The cost of dividing on a circle of radius \(\rho<1\) is
+\(\rho^{-m}\). If our estimate pays that cost only for \(m<N\),
+we can still conclude that the first \(N\) coefficients must vanish.
+This is enough if the family cannot vanish that far.
+
+\topic{Two versions of the argument}
+The proof for \(e\) on pp.~\pageref{model}--\pageref{sec:modelend}
+is a useful first encounter with the method. There the integers
+are derivatives. For \(\pi e^\lambda\), each derivative gives a row
+of integer coefficients. The plan for this second proof begins on
+p.~\pageref{sec:plan}.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+ & \textbf{For \(e\)} & \textbf{For \(\pi e^\lambda\)}\\
+\midrule
+What we construct & An exponential polynomial & A function of \(t\) and \(q\)\\
+What limits the zeros & Interpolation & A determinant and inversion\\
+Where we impose zeros & At \(t=1\) & At \(t=\lambda\) after inversion\\
+What must vanish & Derivatives at \(0\) & Initial columns at \(q=0\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+In both proofs the crucial distinction is between the zeros we
+\emph{ask for} by solving equations and the zeros we \emph{deduce}
+by estimating an integer. Only the latter contradict the limit.
+
+\clearpage
+
+\head{A model proof for the exponential}{modelproof}\label{model}
+\aim{Find a nonzero integer among a short list of derivatives at \(0\),
+then make it too small by imposing a high-order zero at \(1\).}
+
+\topic{Why the point \(1\) is useful}
+Suppose \(x\) has a minimal polynomial of degree \(h\). A condition \(\sum_n c_n x^n=0\) on
+rational unknowns \(c_n\) costs at most \(h\) rational linear equations,
+however many powers occur. Divide \(\sum_n c_n X^n\) by the minimal
+polynomial of \(x\) and set the coefficients of the remainder to zero.
+In this model we apply the observation with \(x=e\). Evaluation at \(1\)
+produces the powers \(e^n\), while evaluation at \(0\) replaces them by \(1\).
+
+\topic{Why we count solutions}
+For an integer matrix \(A\), an integer vector \(p\) lies in its kernel
+if \(Ap=0\). Thus its entries give a linear combination of the columns
+that vanishes in every row.
+Ordinary elimination would give a rational solution if there are more
+unknowns than equations. Clearing its denominators can produce very large
+integers. We want an explicit limit on their size.
+
+\begin{lemma}[Small integer solutions]\label{lem:box}
+Let \(A\) have \(m\) rows and \(n\ge1\) columns, with integer entries of
+absolute value at most \(H\ge1\). If \(2m\le n\), then there is a nonzero
+integer vector \(p\) in the kernel of \(A\) with
+\(\max_j |p_j|\le D=\lceil 3nH\rceil\).
+\end{lemma}
+\begin{proof}
+The case \(m=0\) is immediate. Otherwise each coordinate of \(Av\), for
+\(v\in\{0,\ldots,D\}^n\), is an integer between \(-nHD\) and \(nHD\).
+The number of possible images is at most
+\[
+       (2nHD+1)^m<(D+1)^{2m}\le (D+1)^n.
+\]
+Two distinct vectors therefore have the same image. Their difference
+has the required properties.
+\end{proof}
+
+Think of \(v\) as a proposed list of coefficients and \(Av\) as the list
+of left sides of the equations. Two proposals giving the same list are
+enough, even if neither solves the equations.
+
+\begin{proposition}\label{prop:e}
+The number \(e\) is transcendental.
+\end{proposition}
+\begin{proof}
+Suppose \(e\) has degree \(h\). We want a zero of order \(4L\) at \(1\).
+This costs at most \(4hL\) rational equations. To have twice as many
+unknowns choose \(d=8h\) frequencies, each with \(L\) coefficients. Put
+\[
+ f(t)=\sum_{n=1}^d e^{nt}\sum_{\ell=0}^{L-1}p_{n\ell}(t-1)^\ell .
+\]
+Each frequency gives \(L\) unknowns. At \(t=1\), exactly \(\ell\) derivatives must hit the
+shifted power. Write \((i)_\ell=i!/(i-\ell)!\) for \(\ell\le i\). Impose
+\[
+  0=f^{(i)}(1)=\sum_{n=1}^d e^n
+     \sum_{\substack{0\le\ell<L\\\ell\le i}}p_{n\ell}(i)_\ell n^{i-\ell},
+            \qquad 0\le i<4L.  \tag{1}\label{eq:model}
+\]
+Express \(e^n\) in a rational basis and clear a common denominator. Let \(C\ge1\) bound the
+resulting integer coordinates. They are fixed before \(L\) is chosen. We have \(4hL\)
+equations for \(8hL\) unknowns, with entries bounded by \(H=(4Cd^4L)^L\), since
+\((i)_\ell\le(4L)^L\) and \(n^{i-\ell}\le d^{4L}\). As \(3dL\le(6d)^L\), taking
+\(L\ge24Cd^5\) gives \(3dLH\le L^{2L}\). Lemma~\ref{lem:box} therefore gives a nonzero
+array with \(|p_{n\ell}|\le L^{2L}\).
+
+Fix one such array. From now on \(f\) is fixed as well.
+
+\clearpage
+
+\subgoal{Which derivative must survive?}\label{sec:modelend}
+Write each polynomial factor in ordinary powers,
+\(\sum_{\ell<L}b_{n\ell}t^\ell\). At least one coefficient
+\(b_{n_0\ell_0}\) is nonzero because a change of polynomial basis is
+invertible. We want to recover that particular number from the first
+\(dL\) derivatives at zero.
+
+For a polynomial \(A(X)=\sum_j a_jX^j\), differentiation gives
+\[
+       \sum_j a_j f^{(j)}(0)=\sum_{n,\ell} b_{n\ell} A^{(\ell)}(n).  \tag{2}\label{eq:pairing}
+\]
+
+Indeed, \(t^\ell e^{nt}\) contributes \((j)_\ell n^{j-\ell}\) for
+\(j\ge\ell\) and zero otherwise. These are exactly the values of the
+\(\ell\)-th derivative of \(X^j\) at \(n\).
+
+The left side combines the derivatives we are testing. The right side
+lets us choose exactly which coefficient of the polynomial factors that
+combination recovers.
+
+We are free to choose \(A\) \emph{after} choosing \(f\). For
+\(\deg A<dL\), the map
+\[
+ A\longmapsto\big(A^{(\ell)}(n)\big)_{1\le n\le d,\ 0\le\ell<L}
+\]
+goes between spaces of dimension \(dL\). A polynomial in its kernel has
+a zero of order at least \(L\) at every \(n\). It is divisible by
+\(\prod_{n=1}^d(X-n)^L\), so it is zero. The map is therefore onto.
+
+Prescribe \(A^{(\ell_0)}(n_0)=1\) and all the other values in the list
+equal to zero. For example, if the chosen coefficient is \(b_{3,2}=7\),
+the right side of~\eqref{eq:pairing} becomes \(7\). In general it becomes
+\(b_{n_0\ell_0}\ne0\). So some \(f^{(j)}(0)\) with \(j<dL\) is nonzero.
+Every such derivative is an integer. Take the \emph{first} nonzero one.
+
+\topic{The gain from the \(4L\) zeros}
+On \(|t|=dL\), use \(dL\le(2d)^L\) and set \(C_0=2d(d+1)e^{d^2}\). Then
+\[
+ |f(t)|\le dL\, L^{2L}((d+1)L)^L e^{d^2 L}\le L^{3L}C_0^L .
+\]
+
+Why did we ask for order \(4L\)? The bound costs a factor \(L^{3L}\).
+Dividing by \((t-1)^{4L}\) gains at least \(L^{4L}\) on this circle. At
+zero the divisor has absolute value one, so the first nonzero Taylor
+coefficient keeps its magnitude. More explicitly, if
+\(f(t)=ct^j+O(t^{j+1})\), then \(f(t)/(t-1)^{4L}=ct^j+O(t^{j+1})\).
+Higher coefficients could change. This is why we took the first surviving
+derivative. The quotient is entire by~\eqref{eq:model}. Since \(j<dL\),
+we have \(j!\le(dL)^j\). Cauchy's estimate now gives, when \(L>C_0\),
+\[
+ 1\le |f^{(j)}(0)|\le \frac{j!}{(dL)^j}\frac{L^{3L}C_0^L}{L^{4L}}
+      \le (C_0/L)^L<1 .
+\]
+All conditions on \(L\) are lower bounds depending only on \(h\) and
+the fixed coordinates of the powers of \(e\). One integer \(L\) meets
+them all. The contradiction proves the proposition.
+\end{proof}
+
+\question{Which zeros gave the contradiction?}
+The equations were all at \(t=1\). The estimate then ruled out a first
+nonzero derivative at \(t=0\) anywhere in the list of length \(dL\).
+Thus algebraicity would have made the whole list zero, even though
+interpolation showed that one entry had to survive. We will now try
+to force the same conflict for \(\pi e^\lambda\).
+
+\clearpage
+
+\head{\texorpdfstring{The plan for \(\pi e^\lambda\)}{The plan for pi exp(lambda)}}{mixedplan}\label{sec:plan}
+\running{Why there would be too many zeros}
+
+Suppose \(x=\pi e^\lambda\) is algebraic, with \(\lambda\) rational.
+For \(\pi\) itself take \(\lambda=0\). We will use this assumption to
+force \emph{too many zeros at \(q=0\)}. Let us work backwards from
+that contradiction to see what we need to construct.
+
+\question{Which zeros?}
+We will build a function \(F(t,q)\) with a finite list of adjustable
+integer parameters. Differentiate in \(t\) and set \(t=0\). Each derivative
+leaves a power series in \(q\) with integer coefficients. Here are three rows.
+\[
+\begin{array}{r@{\;=\;}r@{\,+\,}l@{\,+\,}l@{\,+\,}l}
+ F(0,q)               & a_{00}&a_{01}q&a_{02}q^2&\cdots\\
+ \partial_t F(0,q)    & a_{10}&a_{11}q&a_{12}q^2&\cdots\\
+ \partial_t^2 F(0,q)  & a_{20}&a_{21}q&a_{22}q^2&\cdots
+\end{array}
+\]
+Once \(F\) is chosen, all the \(a_{jm}\) are fixed. If the nine displayed
+coefficients vanish, all three rows are divisible by \(q^3\). We want
+\emph{every} row we examine to be divisible by \(q^N\), for an \(N\)
+so large that this should be impossible.
+
+\question{How many would be too many?}
+A nonzero cubic cannot start with \(q^4\). Our series are infinite,
+so we need a substitute for degree. We will choose a family with a
+symmetry called \emph{inversion}. It allows us to count the zeros of
+several rows together in a determinant. We will get a limit \(U_0\).
+For every nonzero choice of the parameters, some row must
+start at or before \(q^{U_0}\). Choose \(N>U_0\). If we simply set the
+first \(N\) columns equal to zero, only the trivial choice will work.
+We must find \emph{other} zeros that we can impose and that force these.
+
+\question{How could we force all the rows to start later?}
+Suppose a row begins with \(a q^m\), where \(m<N\) and \(a\ne0\).
+Dividing by \(q^m\) leaves the integer \(a\) at the origin. We will
+make the row so small on a short arc near \(1\) that one small value
+outweighs the possible growth on the rest of the circle. We multiply rotated
+copies so that at least one factor is always evaluated on the arc. The maximum
+principle will then give \(|a|<1\). That rules out every such early start.
+
+\question{Where will the small values come from?}
+Inversion rewrites \(F\) on that arc as a series with a tiny argument.
+Its high powers are already small. For the first few terms we will
+prescribe zeros of high order in \(t\) at \(t=\lambda\). Dividing out
+these zeros, as we did for \(e\), makes those terms small near \(t=0\).
+Together the two estimates control the whole series.
+
+\question{Why would algebraicity give us these other zeros?}
+We will arrange that inversion supplies exactly the powers of \(\pi\)
+needed to turn \(e^{n\lambda}\) into \(x^n\), up to a common factor.
+If \(x\) has degree \(h\), each scalar condition then costs at most \(h\)
+rational equations. With enough adjustable integers, counting gives
+one small, nonzero solution. Its prescribed zeros at \(t=\lambda\)
+in the transformed series force the forbidden zeros at \(q=0\) in
+the original rows. This contradiction rules out algebraicity.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cll@{}}
+\toprule
+\multicolumn{3}{@{}l}{\textbf{\color{ink}The four steps in proof order}}\\[2pt]
+1 & Build the function with the required inversion law. & p.~\pageref{sec:columns}\\
+2 & Prove that some row must start by \(q^{U_0}\). & p.~\pageref{rank}\\
+3 & Use algebraicity to impose zeros in the transformed expression. & p.~\pageref{sec:choose}\\
+4 & Deduce that all rows are divisible by \(q^N\), with \(N>U_0\). & p.~\pageref{sec:transfer}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\clearpage
+
+\stage{One function, two expressions}{Matching the powers of pi}\label{sec:columns}
+\aim{Build the two expressions required on p.~\pageref{sec:plan}.
+One must give integers at \(t=0\). The other must let us impose
+zeros at \(t=\lambda\) using only powers of \(x=\pi e^\lambda\).}
+
+Write \(\lambda=A/B\) in lowest terms with \(B>0\). Try the same
+exponentials as in the proof for \(e\). At \(t=\lambda\) we get
+\(e^{n\lambda}=x^n/\pi^n\). Multiplying through by \(\pi^d\) for \(n\le d\)
+still leaves a different factor \(\pi^{d-n}\) for every \(n\).
+We want a common factor that we can cancel.
+
+Let us give each exponential a partner \(H_c(q)\) that will supply the
+missing power of \(1/\pi\) when we change the variable \(q\). This leads to
+\[
+ F(t,q)=\sum_c P_c(t)e^{n_ct}H_c(q),\qquad H_c(q)\in\Z[[q]] .
+\]
+Here \(c\) labels the terms and each \(H_c\) converges for \(|q|<1\).
+For integer polynomials \(P_c\) and positive integers \(n_c\), every
+\(t\)-derivative at zero has integer power series coefficients as required.
+
+\topic{What a change of variable must do}
+The positive integers \(d\) and \(k\) below control the number of frequencies
+and the number of distinct initial powers of \(q\), respectively. For \(z\) in the upper
+half-plane \(\HH=\{z\in\C:\operatorname{Im}z>0\}\), put
+\[
+    Q(z)=e^{2\pi\ii z},\quad q=Q(z),\quad q'=Q(-1/z),\quad
+    \theta=(2\pi\ii)^{-1},\quad X=z/\theta,\qquad z\in\HH.
+\]
+Because \(e^\lambda=2\ii x\theta\), taking \(n\) divisible by four removes the factor
+\(\ii^n\) and gives \(e^{n\lambda}=(2x)^n\theta^n\). We seek series \(H\) with a
+transformation of the form
+\[
+          H(q')=z^{12k}\theta^{s}\wt H(q,X),\qquad
+          \wt H(q,X)\in\Z[[q]][X].  \tag{3}\label{eq:column}
+\]
+Here \(\wt H\) is a polynomial in \(X\) whose coefficients are integer
+power series in \(q\).
+If \(n+s\) is constant, every summand of the transformed function at \(t=\lambda\) has the
+same factor \(z^{12k}\theta^{n+s}\). After division only powers of \(2x\) remain in the
+scalar coefficients. We need this identity for many linearly independent choices of \(H\).
+
+\topic{Two choices of weight four}
+Appendices~\ref{appendix} and~\ref{sec:two} construct three series \(E_2,E_4,E_6\) with
+integer coefficients, convergent for \(|q|<1\), and prove
+\[
+ E_4(q')=z^4 E_4(q),\qquad E_6(q')=z^6 E_6(q),\qquad
+ E_2(q')=z^2 E_2(q)+12\theta z .
+\]
+What does \emph{weight} mean here? The function \(z\mapsto E_4(Q(z))\)
+is unchanged by \(z\mapsto z+1\), gains a factor \(z^4\) under inversion,
+and has a power series with no negative powers of \(q\). These are the
+defining conditions for a holomorphic modular form of weight four for the
+full modular group. The extra term in the law for \(E_2\) is exactly
+where it departs from that pattern.
+
+In terms of \(X\), the transformations of \(E_4\) and \(E_2^2\) read
+\[
+ E_4(q')=\theta^4 X^4 E_4(q),\qquad
+ E_2(q')^2=\theta^4 X^2\big(XE_2(q)+12\big)^2.
+\]
+Both supply \(\theta^4\). Replacing one factor \(E_4\) by \(E_2^2\) changes the polynomial
+in \(X\) while preserving that power. The additive term \(12\) allows the resulting
+polynomials to be distinguished.
+
+\topic{An exact check at a single point}
+At \(z=\ii\), inversion fixes \(z\). The third law reads
+\(E_2(e^{-2\pi})=-E_2(e^{-2\pi})+6/\pi\), giving
+\(E_2(e^{-2\pi})=3/\pi\) exactly. We will use the law for varying \(z\).
+It lets us compare series on two different parts of the disk, without
+ever approximating \(\pi\).
+
+\clearpage
+
+\subgoal{How to get many choices at little cost}
+Every new series gives us unknowns. Every extra power of \(X\) costs us
+equations. We need many series of low degree in \(X\).
+
+\topic{Matching the frequency}
+Take frequencies \(n_u=4u\), \(1\le u\le d\). To achieve \(n_u+s_u=8d\) we need \(2d-u\)
+factors of the preceding kind. This leaves at least \(d\) factors even at the highest
+frequency, so we may vary the number \(v\) of replacements over \(0\le v<d\) independently
+of \(u\).
+
+\topic{Increasing the dimension}We need more coefficients without increasing the degree in
+\(X\). Since \(E_4^3\) and \(E_6^2\) both transform by \(z^{12}\), put
+\[
+ D=E_4^3-E_6^2=1728q+O(q^2),\qquad
+ K_r=(E_4^3)^{k-r}D^r,\qquad 0\le r<k.
+\]
+Each \(K_r\) transforms by \(z^{12k}\), and their distinct initial orders \(r\) give
+independence. Thus the desired series and its transform in~\eqref{eq:column}, for
+\(c=(u,v,r)\), are
+\begin{align*}
+ H_c(q)&=K_r E_4^{\,2d-u-v}E_2^{\,2v},\\
+ \wt H_c(q,X)&=K_r E_4^{\,2d-u-v} X^{s_u-2v}(XE_2+12)^{2v},
+                  \qquad s_u=8d-4u .
+\end{align*}
+All series on the right have argument \(q\). In particular \(\deg_X\wt H_c\le 8d\),
+independently of \(k\). Varying \(u\) and \(v\) gives \(d^2\) choices against only \(8d+1\)
+possible powers of \(X\). Varying \(r\) multiplies this supply by \(k\) without adding a
+single power of \(X\).
+
+For example, when \(d=2\), the two frequencies need three and two
+factors respectively. Both give the same exponent of \(\theta\), since
+\(4+3\cdot4=8+2\cdot4=16\). Replacing one \(E_4\) by \(E_2^2\) preserves it.
+
+\topic{The free coefficients}\label{sec:aux}
+Let \(L\) be a positive integer. Use one polynomial \(P_c\) for each of the \(d^2k\)
+series. The shifted basis gives integer derivatives at zero and a single term for each
+matrix entry at \(\lambda\). Set
+\[
+ P_c(t)=\sum_{\ell=0}^{L-1}p_{c\ell}(Bt-A)^\ell,\qquad
+ F(t,q)=\sum_{c=(u,v,r)} P_c(t)e^{n_ut}H_c(q).
+\]
+The \(d^2kL\) integers \(p_{c\ell}\) are the only unknowns. The factors \(H_c\)
+are already fixed once \(d\) and \(k\) are given.
+
+Inserting~\eqref{eq:column} and writing \(e^{n_ut}=e^{n_u\lambda}e^{n_u(t-\lambda)}\) gives
+\begin{align}
+ F(t,q')&=z^{12k}\theta^{8d}\wt F(t,q,z/\theta), \notag\\
+ \wt F(t,q,X)&=\sum_c (2x)^{n_u}P_c(t)e^{n_u(t-\lambda)}\wt H_c(q,X).  \tag{4}\label{eq:transform}
+\end{align}
+
+We treat \(X\) as an indeterminate until we substitute \(z/\theta\)
+in the first line. The factor \(z^{12k}\theta^{8d}\) is common to all
+terms and survives every \(t\)-derivative unchanged.
+
+\topic{The special case \(x=\pi\)}
+Here \(\lambda=0\). We evaluate both expressions at \(t=0\), but the
+arguments \(q'\) and \(q\) still differ. Writing
+\(1=(2\pi)^{n_u}\theta^{n_u}\) supplies the common power of \(\theta\)
+and leaves powers of \(\pi\) in the transformed equations.
+
+\clearpage
+
+\subgoal{The zeros we prescribe and the zeros we must prove}\label{sec:arrays}
+Keep the series \(H_c,\wt H_c\) fixed. In expanded form our choice is
+\[
+ F(t,q)=\sum_{u=1}^d\sum_{v=0}^{d-1}\sum_{r=0}^{k-1}
+ P_{uvr}(t)e^{4ut}K_r(q)\, E_4(q)^{2d-u-v}E_2(q)^{2v}.
+\]
+
+There are \(d\) choices of frequency \(u\), \(d\) choices of the number
+of replacements \(v\), \(k\) choices of initial order \(r\), and \(L\)
+coefficients per polynomial \(P_{uvr}\). Choosing these \(d^2kL\) integers
+determines \emph{every} entry in the two arrays below. Write
+\([q^m]g\) for the coefficient of \(q^m\) in \(g\).
+\begin{center}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & \textbf{Prescribed in step 3} & \textbf{Deduced in step 4}\\
+\midrule
+Point of evaluation & \(t=\lambda\) & \(t=0\)\\
+Entry & \([q^m]\partial_t^i\wt F(\lambda,q,X)\) &
+  \(a_{jm}=[q^m]\partial_t^j F(0,q)\)\\
+Type & polynomial in \(X\) over \(\Q(x)\) & integer\\
+Rows & \(0\le i<S\) & \(0\le j<J\)\\
+Columns & \(0\le m<M\) & \(0\le m<N\)\\
+Reason for zero & linear equations & size and integrality\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(\Q(x)\) is the field obtained by adjoining \(x\) to the rationals.
+The number \(S\) counts derivatives starting with order zero. Thus \(S=3\)
+asks that the value and the first two derivatives vanish. The integers
+\(S,M,J,N\) are sizes to be chosen. Since \(q\) and \(q'\)
+are different arguments in~\eqref{eq:transform}, the identity does not
+equate the entries in the two columns of this table. The intervening
+analytic argument is essential.
+
+\question{How many rows do we examine at zero?}
+For the original function we study \(g_j(q)=\partial_t^j F(0,q)\), each in \(\Z[[q]]\).
+Retaining \(dL\) derivatives would separate all frequencies by~\eqref{eq:pairing}, but the equation count in step~3 would then give no saving in the number of equations.
+Instead split the \(d=GY\) frequencies into \(G\) groups of \(Y\). Keep
+\[
+                    J=YL,\qquad 0\le j<J .
+\]
+These derivatives suffice for interpolation on any one group. Step~\ref{rank} shows why
+this partial separation is enough. Increasing \(G\) supplies more coefficients without
+increasing \(J\).
+
+\question{What is a common order?}
+For a nonzero power series \(g\), define \(\operatorname{ord}_0g\) to be
+the index of its first nonzero coefficient, and set
+\(\operatorname{ord}_0 0=+\infty\). Then
+\[
+ \min_{0\le j<J}\operatorname{ord}_0g_j\ \ge N
+ \quad\Longleftrightarrow\quad
+ a_{jm}=[q^m]g_j=0\qquad(0\le j<J,\ 0\le m<N).
+\]
+If even one of the rows starts with \(7q^3\), the common order is at
+most three, regardless of how many other rows vanish identically.
+
+\result{A family of functions and a precise question. For a nonzero choice
+of the polynomials \(P_c\), how far to the right can the first surviving
+entry lie? We answer this before choosing the integers.}
+
+\clearpage
+
+\stage{How many columns can vanish?}{The limit on vanishing}\label{rank}
+\aim{Prove a bound that holds for every nonzero choice of the polynomials.
+We can even allow complex coefficients throughout this step.}
+
+\begin{proposition}[Upper bound]\label{prop:upper}
+Put \(d=GY\) and \(J=YL\). Let \(G,Y,k,L\) be positive integers with \(8d^2L\le k\). Let
+\(P_c\in\C[t]\) have degree less than \(L\), with at least one \(P_c\ne0\).
+If the series \(g_j\) on p.~\pageref{sec:arrays} vanish to common order at
+least \(N\), then \(N\le104G^2Yk\).
+\end{proposition}
+
+For the exponential we separated all the frequencies by interpolation.
+Here there are only \(YL\) rows, too few to separate all \(GY\) frequencies
+at once. We first count how many independent rows remain. We then
+use inversion to turn that information into a bound on the common order.
+
+\topic{The derivative matrix}Write \(P_c(t)=\sum_{\ell<L}b_{c\ell}t^\ell\) in ordinary
+powers of \(t\). At least one \(b_{c\ell}\) is nonzero. For the polynomials of
+step~1 this follows from the invertibility of the shift \(t\mapsto Bt-A\).
+Form the matrix
+\[
+   M_{jc}=\left.\partial_t^j(P_c(t)e^{n_ut})\right|_{t=0},
+       \qquad 0\le j<J,\qquad g_j=\sum_c M_{jc}H_c.
+\]
+Let \(\nu\) be its rank over \(\C\), and \(\nu_u\) the rank after restricting to the
+columns at frequency \(n_u\). To bound the common order of the \(g_j\), we will include
+their modular transforms in a larger space. Each frequency contributes separately to its
+dimension. We therefore need a bound for \(\sum_u\nu_u\) in terms of \(\nu\).
+
+\topic{Separating the columns of one group}
+For \(A_0(X)=\sum_{j<J}a_jX^j\), identity~\eqref{eq:pairing} gives
+\[
+        \sum_{j<J}a_jM_{jc}=\sum_{\ell<L}b_{c\ell}A_0^{(\ell)}(n_u).  \tag{5}\label{eq:interpolation}
+\]
+Fix a group of \(Y\) frequencies. The map taking \(A_0\) to its first \(L\) derivative
+values, starting with order zero, at each of these points is bijective. Indeed the source
+and target have dimension \(J=YL\), and a polynomial in the kernel is divisible by the
+product of the \(Y\) factors \((X-n_u)^L\).
+
+Thus we can prescribe an arbitrary row combination on one frequency and zero on the other
+frequencies of the group. We make no requirement on frequencies outside it. After
+restriction to the group, the row space is therefore the direct sum of its individual
+projections. Its dimension is at most \(\nu\). Also \(\nu>0\), by prescribing a single
+derivative in~\eqref{eq:interpolation} to isolate a nonzero \(b_{c\ell}\). Summing over
+groups gives
+\[
+              1\le\nu\le YL,\qquad \sum_{u=1}^d\nu_u\le G\nu.  \tag{6}\label{eq:ranks}
+\]
+Bounding each \(\nu_u\) separately by \(\nu\) would lose a factor \(Y\).
+
+\topic{Why this particular inequality matters}
+Suppose \(\nu\) independent series each vanish to order \(N\).
+A determinant with those series and their derivatives as columns
+can record a zero of order at least \(N\nu\). To bound this number by inversion we will enlarge the space.
+Its dimension must be controlled in terms of \(\nu\) so that \(\nu\)
+can be cancelled at the end. This is what~\eqref{eq:ranks} makes possible.
+
+\clearpage
+
+\subgoal{A finite space that contains all the transforms}\label{sec:dimension}
+We want to compare a determinant at \(z\) and at \(-1/z\). A change of
+basis will do this if the functions span a space \(V\) preserved by
+translation and by \(f(z)\mapsto z^{-12k}f(-1/z)\). The original rows
+need not have this property. We enlarge their span and count the cost.
+
+At \((q',q)=(Q(-1/z),Q(z))\), the factor \(\theta^{s_u}\wt H_c(q,z/\theta)\) in~\eqref{eq:column} equals
+\[
+ K_r E_4^{\,2d-u-v}z^{s_u-2v}(zE_2+12\theta)^{2v}.
+\]
+This is homogeneous of degree \(s_u\) in \(z\) and \(\theta\) when the series are held
+fixed. To track repeated changes of variable, replace them by \(\alpha z+\beta\) and
+\(\alpha\theta\). For a row \(w=(w_c)\) and \(U=\alpha z+\beta\) define
+\[
+ \Phi_w(z;\alpha,\beta)=
+ \sum_{c=(u,v,r)} w_c K_r E_4^{\,2d-u-v}
+          U^{s_u-2v}\big(UE_2+12\alpha\theta\big)^{2v},
+       \qquad q=Q(z).
+\]
+Take \(V\) to be the span of all these functions for rows \(w\) in the row space and all
+\(\alpha,\beta\in\C\). The pair \((0,1)\) gives \(\sum_c w_c H_c(q)\).
+
+The pair \((1,0)\) gives its transform under \(f(z)\mapsto z^{-12k}f(-1/z)\). The reason
+to allow two parameters is that the laws of step~1 now take the simple form
+\begin{align*}
+ \Phi_w(z+1;\alpha,\beta)&=\Phi_w(z;\alpha,\beta+\alpha),\\
+ z^{-12k}\Phi_w(-1/z;\alpha,\beta)&=\Phi_w(z;\beta,-\alpha).
+\end{align*}
+For the second identity let \(U'=\beta z-\alpha\). Then \(U\) at \(-1/z\) is \(U'/z\), and
+\[
+       (U'/z)(z^2E_2+12\theta z)+12\alpha\theta
+                            =z(U'E_2+12\beta\theta).
+\]
+The powers of \(z\) outside \(K_r\) add up to
+\(4(2d-u-v)-(s_u-2v)+2v=0\), leaving \(z^{12k}\) from \(K_r\).
+
+\topic{Independence after specialization}
+We have counted independent rows of numbers. Could they give dependent
+series? Suppose \(\Phi_w(z;0,1)\) vanishes identically. Invert, translate \(j\) times, invert again
+and translate \(n\) times. The resulting pairs are
+\[
+         (0,1)\longmapsto(1,0)\longmapsto(1,j)
+               \longmapsto(j,-1)\longmapsto(j,nj-1).
+\]
+For each positive integer \(j\), varying \(n\) gives infinitely many second coordinates.
+For fixed \(z\) the polynomial in \(\beta\) is therefore zero at each \(\alpha=j\). Each of
+its coefficients is a polynomial in \(\alpha\) vanishing at every positive integer. This
+proves \(\Phi_w(z;\alpha,\beta)=0\) for every pair.
+
+The substitution \((\alpha,\beta)\mapsto(U,\alpha\theta)\) is invertible. The summands for
+different \(u\) are homogeneous of distinct degrees \(s_u\) in these two variables, so they
+vanish separately after summing over \(v,r\). Set \(U=1\). The powers
+\((E_2+12\alpha\theta)^{2v}\) have distinct degrees, separating \(v\). We are left with
+\(\sum_r w_{uvr}K_r E_4^{2d-u-v}=0\). Since \(E_4(0)=1\), the least \(r\) with
+\(w_{uvr}\ne0\) would give the nonzero coefficient \(1728^r w_{uvr}\) of \(q^r\). Hence
+\(w=0\).
+
+Thus the map from rows to series is injective, and the \(g_j\) span a space of dimension \(\nu\).
+
+\topic{Dimension of the enlarged space}
+At frequency \(u\), a basis of the row space restricted to that frequency has \(\nu_u\) elements. Each contributes
+a homogeneous polynomial of degree \(s_u\) in \(\alpha,\beta\), with at most \(s_u+1\le8d\)
+coefficient functions of \(z\). These coefficient functions span all the contributions to
+\(V\). Consequently \(m\le8d\sum_u\nu_u\), where \(m=\dim V\).
+Both transformations act invertibly on \(V\), since each is injective and \(V\) is
+finite-dimensional.
+
+\clearpage
+
+\subgoal{A determinant that counts the zeros}\label{sec:wronskian}
+The calculation just completed gives the first of the following two
+estimates. The second is our remaining task.
+\[
+ \begin{array}{ll}
+ \text{Dimension}& \dim\langle g_j\rangle=\nu,\qquad
+                   m\le 8d\sum_u\nu_u\le 8dG\nu,\\[3pt]
+ \text{Order}& 2\pi N\nu\le m(12k+m-1).
+ \end{array}  \tag{7}\label{eq:dimension}
+\]
+
+Extend a basis of the span of the \(g_j(Q(z))\) to a basis \(f_1,\ldots,f_m\) of \(V\). The
+first \(\nu\) functions come from that span. Take any \(N\) for which all the \(g_j\) are
+divisible by \(q^N\). We want to count those \(\nu\) factors at once. Form the Wronskian
+\[
+          W(z)=\det\big(f_j^{(i)}(z)\big)_{0\le i<m,\ 1\le j\le m}.
+\]
+Differentiation in \(z\) acts on a series in \(q\) by \(2\pi\ii q\,\dd/\dd q\), preserving
+the factor \(q^N\). Every entry in each of the first \(\nu\) columns carries it. The
+remaining entries are polynomials in \(z\) with coefficients holomorphic for \(|q|<1\), by
+the formula for \(\Phi_w\) and the product rule. Each determinant term uses every column
+once, so
+\[
+             W(z)=q^{N\nu}\sum_{\ell=0}^a z^\ell H_\ell(q).  \tag{8}\label{eq:order}
+\]
+
+\begin{lemma}\label{lem:wronskian}
+The Wronskian of linearly independent holomorphic functions on a connected
+open subset of \(\C\) is not identically zero.
+\end{lemma}
+\begin{proof}
+We argue by induction on the number of functions. For one function the assertion is
+immediate. Otherwise choose a disk on which \(f_1\ne0\). Independence persists on this disk
+by the identity theorem. Divide every function by \(f_1\), getting \(1,h_2,\ldots,h_m\).
+
+The derivatives \(h_2',\ldots,h_m'\) are independent. Indeed a constant linear combination
+of them equal to zero would make the corresponding combination of the \(h_j\) constant.
+Multiplying by \(f_1\) would give a relation among the original functions.
+
+By induction the Wronskian of the derivatives is nonzero at some point of the disk. If
+\(W\) vanished there, a nontrivial combination \(\sum_j c_j f_j\) would vanish to order at
+least \(m\) there. Divide by \(f_1\), which preserves this order, and differentiate. Then
+\(\sum_{j=2}^m c_j h_j'\) vanishes to order at least \(m-1\). The smaller determinant
+forces \(c_2=\cdots=c_m=0\), and then \(c_1=0\) as well. This contradiction proves the
+lemma.
+\end{proof}
+
+\topic{The weight of the determinant}By Lemma~\ref{lem:wronskian}, \(W\not\equiv0\).
+Translation changes the basis by a constant matrix, so \(W(z+1)=c_1W(z)\). Under inversion,
+the \(i\)-th derivative of \(z^{-12k} f_j(-1/z)\) has highest term
+\(z^{-12k-2i} f_j^{(i)}(-1/z)\), since \((-1/z)'=z^{-2}\). All other terms use earlier
+derivative rows with coefficients independent of \(j\). Comparing this triangular change of
+rows with the constant change of basis gives
+\[
+ W(-1/z)=c_2 z^w W(z),\qquad
+ w=\sum_{i=0}^{m-1}(12k+2i)=m(12k+m-1).
+\]
+Applying inversion twice at a point where \(W\ne0\) gives \(|c_2|=1\).
+
+Fix \(z\) and hold \(q=Q(z)\) fixed. The right side of~\eqref{eq:order}, viewed as a
+polynomial \(P(Z)\) in place of \(z\), satisfies \(P(z+n)=W(z+n)\) for \(n=0,1,\ldots\).
+Thus \(P(Z+1)=c_1P(Z)\) at infinitely many points and hence identically. Choose \(z\) with
+\(W(z)\ne0\). Leading coefficients give \(c_1=1\). For every \(z\) the polynomial is
+therefore constant, as it takes the same value at all \(z+n\). Evaluating it at \(Z=0\)
+yields
+\[
+          W(z)=q^{N\nu}H_0(q),\qquad |W(-1/z)|=|z|^w|W(z)|.
+\]
+
+\clearpage
+
+\subgoal{Why inversion limits the order of a zero}\label{sec:close}
+
+We prove the second line of~\eqref{eq:dimension} by comparing two values on the unit disk.
+The useful feature of the circle \(|q|=e^{-\pi}\) is that one inversion
+moves its chosen representatives strictly inward.
+
+At the maximum of \(|H_0|\), moving inward cannot increase this factor.
+The power \(q^{b_0}\) shrinks by a known amount. The transformation
+law limits how much shrinkage the whole function can tolerate.
+
+\begin{lemma}[A one-circle estimate]\label{lem:circle}
+Let \(W(z)=Q(z)^{b_0}H_0(Q(z))\), with \(H_0\) holomorphic on the unit
+disk and \(W\not\equiv0\). Suppose \(b_0,w\) are nonnegative integers and
+\[
+                  |W(-1/z)|=|z|^w|W(z)|\qquad(z\in\HH).
+\]
+Then \(2\pi b_0\le w\).
+\end{lemma}
+\begin{proof}
+Choose \(q\) maximizing \(|H_0|\) on \(|q|=e^{-\pi}\). This maximum is positive. Otherwise
+the maximum principle and the identity theorem would force \(H_0\), and hence \(W\), to
+vanish identically. Write
+\[
+ z=\frac{\arg q}{2\pi}+\frac{\ii}{2},\qquad -\pi<\arg q\le\pi.
+\]
+Then \(Q(z)=q\) and \(|z|^2\le 1/2\). One inversion gives
+\[
+ t=\operatorname{Im}(-1/z)=\frac{1}{2|z|^2}\ge1,\qquad
+ q'=Q(-1/z),\qquad |q'|=e^{-2\pi t}<|q|.
+\]
+The maximum principle gives \(|H_0(q')|\le |H_0(q)|\). Use the inversion law to obtain
+\[
+ |z|^w |q|^{b_0}|H_0(q)|=|q'|^{b_0}|H_0(q')|
+                     \le |q'|^{b_0}|H_0(q)|.
+\]
+Cancel the positive maximum and divide by \(|z|^w|q|^{b_0}\). We find
+\[
+       1\le |z|^{-w}e^{-2\pi b_0(t-1/2)}.
+\]
+Now \((|z|^{-1}-1)^2\ge0\) gives \(|z|^{-1}\le t+1/2\le e^{t-1/2}\).
+Consequently \(1\le e^{(w-2\pi b_0)(t-1/2)}\).
+Since \(t>1/2\), we obtain \(2\pi b_0\le w\).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:upper}]
+Apply Lemma~\ref{lem:circle} to the Wronskian of
+p.~\pageref{sec:wronskian}, with \(b_0=N\nu\). This gives
+\[
+                     2\pi N\nu\le w=m(12k+m-1).
+\]
+
+By~\eqref{eq:ranks}--\eqref{eq:dimension}, \(m\le8dG\nu\le8d^2L\). The hypothesis
+\(8d^2L\le k\) therefore gives \(m\le k\). Dropping the factor \(2\pi>1\) and using this
+dimension bound gives
+\[
+             N\nu\le m(12k+m-1)\le13km\le104kdG\nu.
+\]
+Cancel \(\nu>0\) and use \(d=GY\) to obtain \(N\le104G^2Yk\).
+\end{proof}
+
+\result{For every nonzero array, some \(a_{jm}\ne0\) with \(j<J\) and
+\(m\le U_0=104G^2Yk\). Thus, if we take \(N>U_0\), asking for the first \(N\) columns to vanish
+directly would leave only the zero vector. We must ask for zeros elsewhere.
+This is where the second expression for \(F\) becomes useful.}
+
+\clearpage
+
+\stage{How to choose the coefficients}{Choosing the coefficients}\label{sec:choose}
+\aim{Under the assumption that \(x=\pi e^\lambda\) is algebraic of degree
+\(h\), find a nonzero integer array satisfying a finite list of equations.
+Its entries must be small enough for step~4.}
+
+\topic{Work backward from the contradiction}
+Our target is now quite concrete. If we can arrange for the first
+\(N=Y^2k\) columns of the integer array to vanish, step~2 will give
+\[
+        Y^2k\le104G^2Yk,\qquad\text{hence}\qquad Y\le104G^2 .
+\]
+There is one extra factor of \(Y\) on the left. We must keep \(G\) small enough that \(Y>104G^2\) is possible. We must
+also ensure \(8d^2L\le k\) so that step~2 applies. We will meet the first
+condition by taking \(Y\) large and the second by taking \(L\) large
+afterwards.
+
+\question{Which zeros can we ask for?}
+Look at the transformed expression in~\eqref{eq:transform}. To make
+the original series small on the arc, it will suffice to give just the
+first \(M\) transformed coefficient functions zeros of order \(S\) at
+\(\lambda\). We therefore impose
+\[
+ [q^m]\partial_t^i\wt F(\lambda,q,X)=0
+       \quad\text{as a polynomial in \(X\)},\qquad 0\le m<M,\quad 0\le i<S.  \tag{9}\label{eq:prescribe}
+\]
+This stronger polynomial identity lets us extract rational equations before substituting
+the complex number \(z/\theta\).
+
+For fixed \(m<M\), this means the entire coefficient of \(q^m\), viewed
+as a function of \(t\), has a zero of order at least \(S\) at \(\lambda\)
+for every \(X\). This is stronger than asking for zero at a single value
+of \(X\), but costs at most \(8d+1\) coefficient conditions per entry
+before expanding in a rational basis. As in the proof for \(e\), dividing out that zero will
+make the function small near \(t=0\). The coefficients with \(m\ge M\)
+are unconstrained. We must get the same saving there from \(q^m\) alone.
+
+\question{How large should the two sides of this rectangle be?}
+We want small values of \(g_j\) on a short arc near \(1\). Inversion carries this arc to
+\(|q|\le e^{-Y}\). There, \(|q^m|\le e^{-mY}\). For the first \(M\) coefficients of \(\wt
+F\), a zero of order \(S\) in \(t\) at \(\lambda\) saves approximately \(L^{-S}\) when
+estimated on a circle of radius \(L\). Balancing the two savings leads to
+\[
+          MY\ \sim\ S\log L,\qquad
+          k=\lceil L\log L\rceil,\quad M=Tk,\quad S=TYL .
+\]
+Here we take \(S\) to be \(T\) times the number \(J=YL\) of derivatives
+we will test. Balancing then asks for \(M\) close to \(TL\log L\).
+Choosing \(k=\lceil L\log L\rceil\) lets us take \(M=Tk\) and also
+ensures \(k/L\) eventually exceeds \(8d^2\) for each fixed \(d\).
+
+Taking \(j<J\) derivatives can cost \(J^J=\exp((Y+o(1))k)\). Both savings have logarithm
+about \(TYk\) in magnitude. We take \(T=\lceil(\log Y)^2\rceil\) because the arc is short.
+Of \(Y\) equally spaced points on the circle, we can count on just one
+landing in it. A saving with logarithm of size \(TYk\) at that point
+must outweigh growth of size \(\exp(Ck\log Y)\) at each other point.
+This works because \(T/\log Y\) grows without bound.
+
+\topic{The order of the choices}
+All logarithms are natural. First \(h,A,B\) are fixed. Choose a large integer \(Y\) and set
+\(T=\lceil(\log Y)^2\rceil\). The equation count on the next page will
+determine \(G\), and then \(d=GY\). Only now do we let \(L\) grow, with
+\(k,M,S\) as above and \(J=YL\). Thus every occurrence of \(o(1)\)
+here refers to \(L\to\infty\) with the earlier choices fixed. The estimates
+that follow will make these comparisons exact.
+
+\clearpage
+
+\subgoal{Turning a power series identity into a finite integer matrix}\label{sec:matrix}
+Start with one coefficient \(q^mX^w\) and one derivative order \(i\).
+What multiplies a particular unknown \(p_{c\ell}\)? There are three
+factors. The only one that might fail to be an integer is \((2x)^{n_u}\).
+
+\topic{Where algebraicity is used}
+Fix a rational basis of \(\Q(x)\). By clearing a single denominator and dividing all basis
+vectors by it we can write
+\[
+        (2x)^{n_u}=\sum_{a=0}^{h-1}b_{ua}\xi_a,\qquad b_{ua}\in\Z.
+\]
+For example, reduce \((2X)^{n_u}\) modulo the minimal polynomial of \(x\) and use the
+corresponding scaled powers of \(x\). These coordinates are fixed before \(L\).
+
+Only the first \(M\) terms of each \(\wt H_c\) are needed. Denote their integer coefficients by
+\(C_{c,m,w}=[q^m X^w]\wt H_c(q,X)\). At \(t=\lambda\), differentiation of \((Bt-A)^\ell
+e^{n_u(t-\lambda)}\) gives
+\[
+ D_{i,u,\ell}=
+ \begin{cases}
+ B^\ell(i)_\ell n_u^{i-\ell}, &\ell\le i,\\
+ 0,&\ell>i.
+ \end{cases}
+\]
+Indeed, exactly \(\ell\) derivatives must fall on the polynomial. Thus the row
+of~\eqref{eq:prescribe} indexed by \((m,i,w,a)\) is
+\[
+      \boxed{\displaystyle
+      \sum_{c=(u,v,r)}\sum_{\ell=0}^{L-1}
+          C_{c,m,w}\,D_{i,u,\ell}\,b_{ua}\,p_{c\ell}=0.}  \tag{10}\label{eq:matrix}
+\]
+The three factors come from the series, the derivative and the field
+coordinates. Each entry is a fixed integer. The only unknown in each term
+is \(p_{c\ell}\).
+
+\topic{The constant term and the highest power of \(X\)}
+For \(m=0\) only \(r=0\) survives. The highest degree \(w=8d-4\) occurs only for \(u=1\),
+with leading coefficient \(1\) for every \(v\). The resulting equations before field
+reduction are
+\[
+         (2x)^4\sum_{\ell\le i,\,\ell<L}
+                  D_{i,1,\ell}\sum_{v=0}^{d-1}p_{(1,v,0),\ell}=0.
+\]
+For \(i=0,\ldots,L-1\) the diagonal entries \(B^i i!\) are nonzero. Thus \(\sum_v
+p_{(1,v,0),\ell}=0\) for each \(\ell\). Lower powers of \(X\) mix different frequencies,
+which is where the \(b_{ua}\) in~\eqref{eq:matrix} become essential. All rows are solved
+simultaneously.
+
+\topic{Dimension and size}
+\begin{center}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+ & Indices & Count or upper bound\\
+\midrule
+Unknowns & \(u,v,r,\ell\) & \(d^2 kL\)\\
+Integer equations & \(m,i,w,a\) & \(MS(8d+1)h\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+With \(M=Tk,\ S=TYL,\ d=GY\), the ratio of equations to unknowns is at most
+\[
+ \frac{Tk\cdot TYL\cdot9d\cdot h}{d^2kL}=\frac{9hT^2}{G}.
+\]
+Lemma~\ref{lem:box} asks for a ratio at most \(1/2\). Accordingly take
+\[
+                         G=18hT^2 .  \tag{11}\label{eq:groups}
+\]
+
+This grows only as a constant times \((\log Y)^4\) for fixed \(h\).
+We still have room to take \(Y>104G^2\).
+
+\clearpage
+
+\subgoal{How small a solution does counting give?}\label{est}
+\aim{Bound a single matrix entry, then apply Lemma~\ref{lem:box}.
+We shall use the same bounds for the analytic argument.}
+
+Write \(\eta=\log Y\), \(R=1-Y^{-2}\) and \(U=Y^{15}\). Take \(\eta>2500\). Thus \(2500\le
+T\le Y^2\). Our goal is to keep all growth costs proportional to \(k\log Y\) in the
+exponent. The gain will be proportional to \(TYk\).
+The numerical threshold \(2500\) is deliberately generous. In the last
+estimate it will ensure that \(T/3\) exceeds \(614\log Y+4\).
+
+The radius \(R\) is close to one because we will eventually divide a
+series by \(q^m\) with \(m\) as large as \(Y^2k\). On \(|q|=R\) this costs
+at most \(e^{2k}\). We use \(U\) here as a common bound for
+\(E_2,E_4,E_6\) and \(X\).
+
+\topic{The part coming from the series (Appendix~\ref{appendix})}
+There are at most \(n\) positive divisors of \(n\), each at most \(n\).
+Thus \(\sigma_s(n)\le n^{s+1}\) for \(s\ge0\) and \(n\ge1\).
+Hence each coefficient of \(q^n\) in \(E_2,E_4,E_6\) has modulus at most
+\(504(n+1)^6\le362880\binom{n+6}{6}\). Summing the binomial series bounds each \(E_j\) on
+\(|q|\le R\) by \(362880(1-R)^{-7}\le U\).
+
+Since \(|D|\le U^3+U^2\le U^4\), the \(k\) factors in \(K_r\)
+give \(|K_r|\le U^{4k}\). For \(|X|\le U\), we have
+\(|XE_2+12|\le U^3\), so the factors
+\(X^4E_4\) and \(X^2(XE_2+12)^2\) cost at most \(U^8\) each. There are at most \(2d\) such
+factors. Taking \(k\ge d\) gives
+\[
+        \max\{|H_c(q)|,|\wt H_c(q,X)|\}
+             \le U^{4k+16d}\le e^{300\eta k}.  \tag{12}\label{eq:growth}
+\]
+
+\topic{The three factors in a matrix entry}
+To extract \(C_{c,m,w}\), apply Cauchy's estimate first
+in \(X\) and then in \(q\). The resulting factor on \(|X|=1,\ |q|=R\) is at most \(R^{-M}\le e^{2Tk/Y^2}\le e^{2k}\),
+since \(-\log(1-v)\le 2v\) for \(0\le v\le1/2\). To bound the remaining factors
+of~\eqref{eq:matrix}, take \(L\ge\max(B,TY,(4d)^{TY},\max|b_{ua}|)\). Then
+\[
+ |D_{i,u,\ell}|\le B^L S^L(4d)^S\le L^{4L}\le e^{4k},\qquad
+ |b_{ua}|\le L\le e^k .
+\]
+
+Multiplying the three bounds gives
+\[
+ |C_{c,m,w}D_{i,u,\ell}b_{ua}|
+ \le e^{(300\eta+2)k}e^{4k}e^k=e^{(300\eta+7)k}.
+\]
+The restrictions on \(L\) are legitimate even if the coordinates \(b_{ua}\)
+are very large. Only finitely many powers of \(2x\) occur, and all were
+fixed before \(L\).
+
+\topic{Choose one solution}
+There are at most half as many rows as columns.
+For \(L\ge\max(4,6d^2+1)\), \(k\le L^2\), so
+\(3d^2kL+1\le L^4\le L^L\le e^k\).
+Lemma~\ref{lem:box} gives a nonzero integer solution of~\eqref{eq:matrix} with
+\[
+                    \max_{c,\ell}|p_{c\ell}|\le e^{(300\eta+8)k}.
+\]
+
+\result{Fix this one vector \(p\). Its transformed expression satisfies
+every condition in~\eqref{eq:prescribe}. We have yet to prove that any of
+the required integer coefficients at \(t=0\) vanish.}
+
+\clearpage
+
+\stage{From prescribed zeros to integer zeros}{Forcing the integer zeros}\label{sec:transfer}
+\aim{For the vector just chosen, exclude a first nonzero coefficient
+of any \(g_j\) at an index \(m\le Y^2k\).}
+
+We now follow the plan on p.~\pageref{sec:plan} in the forward direction.
+The zeros at \(t=\lambda\) will make the transformed series small.
+Inversion will give small values of \(g_j\) on a short arc. Finally,
+rotations will let us test the first nonzero integer in each row.
+For that last step we also need a bound on a full circle.
+
+\topic{A bound everywhere}
+Keep \(|q|\le R\) and \(|X|\le U\).
+For \(|t|\le2L\) we have \(|Bt-A|^\ell\le L^{2L}\) once \(L\ge 2B+|A|\). The exponentials
+in both sums are bounded by \(e^{12dL}\le e^k\) if \(|\lambda|\le L\) and \(\log L\ge12d\).
+Also \((2|x|+1)^{4d}\le L\) eventually. Bound the number of terms by
+\(e^k\), use the bound for the coefficients on p.~\pageref{est}, and
+apply~\eqref{eq:growth}. Both \(F\) and \(\wt F\) are bounded by
+\[
+ \underbrace{e^k}_{\text{terms}}
+ \underbrace{e^{(300\eta+8)k}}_{\text{coefficients}}
+ \underbrace{e^{2k}e^ke^k}_{\text{powers and exponentials}}
+ \underbrace{e^{300\eta k}}_{\text{series}}
+ =e^{(600\eta+13)k}=:E .
+\]
+For \(j<J\), \(j!\le(YL)^j\le e^k L^j\) since \(Y^j\le(Y^Y)^L\le L^L\) once \(L\ge Y^Y\).
+Cauchy's estimate on \(|t|=L\) gives
+\[
+        |g_j(q)|\le j!L^{-j} E\le e^{614\eta k}\qquad (|q|\le R).  \tag{13}\label{eq:outer}
+\]
+
+\topic{A much smaller bound where \(\boldsymbol{|q|\le e^{-Y}}\)}
+Work for now with \(\wt F\), which is where the equations hold.
+Fix \(|X|\le U\) and take \(L\ge2(1+|\lambda|)\). Write
+\[
+    \wt F(t,q,X)=\sum_{m\ge0} f_m(t)q^m .
+\]
+Cauchy's estimate on \(|q|=1/2\) gives \(|f_m(t)|\le2^mE\)
+on \(|t|\le2L\). We must sum over all \(m\).
+
+\guide{For \(m<M\), use the imposed zeros}{%
+The quotient \(f_m(t)/(t-\lambda)^S\) is holomorphic by~\eqref{eq:prescribe}.
+On \(|t-\lambda|=L\) it is bounded by \(2^mE/L^S\). By the maximum
+principle the same holds inside. Restoring the factor on \(|t|=1\)
+therefore gains
+\[
+ ((1+|\lambda|)/L)^S\le e^{-3TYk/4}.
+\]
+To see this, take \(8\log(1+|\lambda|)\le\log L\). Also \(7k\le8L\log L\) as soon as
+\(L\log L\ge7\). Hence \(L\log(L/(1+|\lambda|))\ge (7/8)^2 k>3k/4\).}
+
+\guide{For \(m\ge M\), use the small argument}{%
+For \(|q|\le e^{-Y}\), \(2|q|\le 2^{-1}e^{-3Y/4}\) since \(4\le e^{Y/4}\). When \(m\ge
+M=Tk\) this alone gives the same saving. No equations are needed for these terms.}
+
+The large indices therefore contribute at most
+\[
+ \sum_{m\ge M}|f_m(t)q^m|
+ \le E\sum_{m\ge M}(2|q|)^m
+ \le E e^{-3TYk/4}\sum_{m\ge M}2^{-m}.
+\]
+For the small indices we have the same bound term by term from the
+zeros, using \(2|q|\le 1/2\). Thus the whole infinite series costs only
+\(\sum_{m\ge0}2^{-m}=2\) times \(E e^{-3TYk/4}\).
+Since \(j<J=YL\), we have \(j!\le e^kL^j\le e^{(Y+1)k}\).
+Cauchy's estimate on \(|t|=1\) now gives
+\[
+ |\partial_t^j\wt F(0,q,X)|\le 2e^{(Y+1)k} E e^{-3TYk/4}
+                  \le e^{-TYk/2}.  \tag{14}\label{eq:small}
+\]
+Here \(Y+1+600\eta+14\le TY/4\) follows from \(\eta\le Y\) and \(T\ge2500\).
+
+\clearpage
+
+\subgoal{How a short arc controls an integer}\label{sec:lower}
+A bound on part of a circle does not by itself give a Cauchy estimate
+at its center. We can still use that bound if we also know how large the
+function can get on the rest of the circle.
+
+Take \(0<\rho<1\), positive bounds \(c,C\), and a function \(f\)
+holomorphic on the unit disk. If \(|f|\le C\) on the circle \(|q|=\rho\) and \(|f|\le c\)
+on the arc \(|\arg q|\le\pi/Y\) of that circle, then
+\[
+                         |f(0)|^Y\le c\,C^{Y-1}.
+\]
+Indeed, put \(\zeta=e^{2\pi\ii/Y}\) and form
+\(P_*(q)=\prod_{a=0}^{Y-1}f(\zeta^a q)\).
+At least one of the \(Y\) equally spaced arguments lies on the arc.
+Thus \(|P_*|\le cC^{Y-1}\) on the full circle, and the maximum principle
+gives the stated inequality at zero.
+
+\begin{center}
+\begin{minipage}{.39\linewidth}
+\centering
+\begin{tikzpicture}[scale=1.04]
+ \draw[black!30,thin] (0,0) circle (1.82);
+ \draw[black!65,thin] (0,0) circle (1.51);
+ \draw[ink,line width=2.1pt,line cap=round] (-22.5:1.51) arc (-22.5:22.5:1.51);
+ \draw[black!40,dashed] (0,0)--(-22.5:1.51) (0,0)--(22.5:1.51);
+ \foreach \i in {1,...,7}{\fill[black!80] (10+45*\i:1.51) circle (1.8pt);}
+ \fill[accent] (10:1.51) circle (2.7pt);
+ \fill (0,0) circle(1.15pt) node[below left] {\(\scriptstyle 0\)};
+ \draw[ink,thin] (18:1.51) -- (1.87,.8) node[right,inner sep=1.1pt] {\(\scriptstyle c\)};
+ \node[fill=white,inner sep=1.6pt] at (110:1.82) {\(\scriptstyle R\)};
+ \node[fill=white,inner sep=1.2pt] at (-119:1.51) {\(\scriptstyle\rho\)};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}{.57\linewidth}\small
+\textbf{Why rotate?} With eight points the marked arc has angle
+\(2\pi/8\), exactly the gap between consecutive points. Turning the
+points together always leaves one on the arc. The outer circle of
+radius \(R\) will supply the estimate \(C\) throughout the inner disk.
+The picture uses eight points for clarity. The proof uses large \(Y\).
+\end{minipage}
+\end{center}
+
+If \(g_j(q)=a_mq^m+\cdots\) starts with a nonzero integer \(a_m\), we
+can take \(f=g_j/q^m\). The apparent singularity at zero is removable,
+and \(f(0)=a_m\). With this choice our numerical target is
+\[
+       cC^{Y-1}<1,\qquad\text{equivalently}\qquad
+       -\log c>(Y-1)\log C .
+\]
+This is why a very strong estimate on a short arc is useful even if the
+bound on the rest of the circle is much larger than one.
+
+\topic{Where the short arc comes from}
+The small bound in~\eqref{eq:small} is for the transformed expression.
+We need it for the original one. Inversion in~\eqref{eq:transform}
+does precisely this near the point \(1\).
+Let \(\rho=1-1/Y\). For \(q'=\rho e^{\ii\varphi}\) with \(|\varphi|\le\pi/Y\), put
+\(u_0=-\log\rho\) and write \(q'=Q(-1/z)\) by taking
+\[
+       z=\frac{-2\pi\ii}{-u_0+\ii\varphi},\qquad
+       2\pi\operatorname{Im}z=\frac{4\pi^2u_0}{u_0^2+\varphi^2}.
+\]
+Since \(1/Y\le u_0\le 2/Y\), we have \(|z|\le2\pi Y\), \(|z/\theta|\le4\pi^2Y\) and
+\(2\pi\operatorname{Im}z\ge 4\pi^2Y/(4+\pi^2)>Y\). Thus \(|Q(z)|\le e^{-Y}\) and
+\(|z/\theta|\le Y^{15}\). Differentiating~\eqref{eq:transform} and
+applying~\eqref{eq:small}, with \(|\theta|<1\) and \(12\log(2\pi Y)\le TY/6\), gives
+\[
+        |g_j(q')|\le(2\pi Y)^{12k} e^{-TYk/2}\le e^{-TYk/3}.  \tag{15}\label{eq:arc}
+\]
+This is the only place where we transfer the imposed cancellations back to the integer
+series. It gives a strong bound on a fraction \(1/Y\) of the circle.
+Estimate~\eqref{eq:outer} controls the rest.
+
+\question{Why use two radii?}
+Division by \(q^m\) costs \(\rho^{-m}\) on the arc. Paying this at every
+rotated point would be too expensive. The function \(f\) is holomorphic,
+so we can bound it first on the larger circle \(R>\rho\), where we pay
+only \(R^{-m}\), and then use the maximum principle inside.
+
+\clearpage
+
+\subgoal{The contradiction}\label{sec:conclusion}
+
+\begin{proposition}[Lower bound]\label{prop:lower}
+Under the algebraicity assumption of step~\ref{sec:choose}, let \(Y\)
+be an integer with \(\log Y>2500\) and put \(T=\lceil(\log Y)^2\rceil\). Set \(G=18hT^2\),
+\(d=GY\), \(J=YL\) and \(k=\lceil L\log L\rceil\).
+For every sufficiently large integer \(L\) there is a nonzero integer
+array \(p\) for which
+\[
+       [q^m]g_j=0 \qquad (0\le j<J,\quad 0\le m\le Y^2k).
+\]
+\end{proposition}
+
+\begin{proof}
+Use the fixed solution from step~3. Suppose some \(g_j\) starts with \(a_m q^m\), where
+\(a_m=a_{jm}\ne 0\) and \(m\le Y^2k\). Divide
+by \(q^m\) to obtain a holomorphic function \(f\) with \(f(0)=a_m\in\Z\setminus\{0\}\). The
+cost of this division depends on the radius. We have
+\[
+           R^{-m}\le e^{2k},\qquad \rho^{-m}\le e^{2Yk}.
+\]
+These estimates use \(-\log(1-v)\le2v\) again. They explain the choice \(Y^2k\). On the
+larger circle of radius \(R=1-Y^{-2}\), the cost is still at most \(e^{2k}\). Hence
+by~\eqref{eq:outer} and the maximum principle,
+\[
+ \begin{aligned}
+ |f(q)|&\le\exp((614\log Y+2)k) &&(|q|\le\rho),\\
+ |f(q)|&\le\exp((2-T/3)Yk) &&(|q|=\rho,\ |\arg q|\le\pi/Y),
+ \end{aligned}
+\]
+where the second inequality follows directly from~\eqref{eq:arc}.
+
+With \(C\) and \(c\) the two right sides, the product on
+p.~\pageref{sec:lower} satisfies, for \(|q|=\rho\),
+\[
+ |P_*(q)|\le \exp\!\left((Y-1)(614\log Y+2)k+(2-T/3)Yk\right)<1
+\]
+because \(T>3(614\log Y+4)\) for \(\log Y>2500\). The maximum principle gives
+\[
+                         1\le |a_m|^Y=|P_*(0)|<1.
+\]
+This contradiction excludes every first nonzero coefficient with \(m\le Y^2k\). In
+particular we may take \(N=Y^2k\) in the common vanishing condition.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Suppose that \(x=\pi e^\lambda\) is algebraic of degree \(h\).
+For any fixed \(Y\) with \(\log Y>2500\), choose \(T,G,d\) as in
+Proposition~\ref{prop:lower}, then take \(L\) sufficiently large that
+the proposition applies and \(\log L\ge8d^2\).
+Now \(k=\lceil L\log L\rceil\ge8d^2L\). All the first \(N=Y^2k\)
+columns vanish. Proposition~\ref{prop:upper}, applied to the \emph{same}
+nonzero array, limits how many can vanish. We obtain
+\[
+                   \boxed{Y^2k\le104G^2Yk.}
+\]
+But we are free to choose \(Y\) at the outset so that \(\eta=\log
+Y>\max\{2500,104(72h)^2\,9!\}\). Then \(T\le2\eta^2\) and \(G=18hT^2\le72h\eta^4\). The
+degree-nine term of the exponential series gives \(Y=e^\eta\ge\eta^9/9!>104G^2\). All remaining
+requirements hold for sufficiently large \(L\) with this \(Y\) fixed. The boxed inequality
+is impossible.
+
+Thus \(\pi e^\lambda\) is transcendental for every rational \(\lambda\), including zero.
+Together with Proposition~\ref{prop:e} and the opening reduction, this proves the theorem.
+\end{proof}
+
+\question{Which cases give the familiar constants?}
+The choices \(\lambda=0,1,-1\) give \(\pi,e\pi,\pi/e\), respectively.
+Taking the reciprocal of the last gives \(e/\pi\). In every mixed case,
+the decisive integer was a coefficient at the origin. The determinant
+was used to guarantee that such a coefficient occurs early enough.
+
+\clearpage
+
+\appendix
+\parthead{Fourier expansions of the Eisenstein series}\label{appendix}
+
+\running{Fourier expansions}
+\aim{Produce integer power series that also have useful transformation
+laws. The transformation is easy to see in a sum over a lattice. To see
+the integers we sum that same lattice one horizontal row at a time.}
+
+For \(\operatorname{Im}z>0\), \(q=Q(z)\), and \(p=2,4,6\), define the ordered sum
+\[
+  G_p(z)=\sum_{m\in\Z}\ \sum_{n\in\Z}' (mz+n)^{-p},\qquad
+  a_p=\sum_{n\ne0}n^{-p},\qquad E_p(q)=G_p(z)/a_p.
+\]
+The prime removes \((0,0)\), and we sum over \(n\) first. For fixed \(z\), the real-linear
+map \((u,v)\mapsto zu+v\) is invertible. Hence \(|mz+n|\ge c_z(m^2+n^2)^{1/2}\) for some
+\(c_z>0\). There are \(8j\) lattice points with \(\max(|m|,|n|)=j\), so \(p>2\) gives
+absolute convergence. Interchanging the indices and changing one sign yields
+\[
+              G_p(-1/z)=z^pG_p(z),\qquad p=4,6.
+\]
+For \(p=2\), the order of summation matters. We first compute the Fourier expansion in the
+specified order and then evaluate the change on reversing it.
+
+\topic{Summing a horizontal row}
+The identity
+\[
+        \sum_{n\in\Z}\frac1{(w+n)^2}
+                        =\frac{\pi^2}{\sin^2\pi w}  \tag{16}\label{eq:lattice}
+\]
+follows by subtracting the two sides. The series converges normally off its poles, and the
+principal parts cancel. The entire difference is periodic of period one. In the strip
+\(|\operatorname{Re}w|\le1/2\), put \(y=|\operatorname{Im}w|\). For large \(y\), the terms
+with \(|n|\le2y\) contribute \(O(1/y)\) in absolute value, and the rest are bounded by
+\(4/n^2\) termwise. The sine expression also tends uniformly to zero. Liouville's theorem
+proves~\eqref{eq:lattice}.
+
+For \(\operatorname{Im}w>0\), the right side of~\eqref{eq:lattice} is
+\(-4\pi^2\sum_{j\ge1}jQ(w)^j\). Differentiating \(p-2\) times gives
+\[
+        \sum_{n\in\Z}(w+n)^{-p}
+               =\frac{(2\pi\ii)^p}{(p-1)!}
+                          \sum_{j\ge1}j^{p-1}Q(w)^j.
+\]
+The rows \(m\) and \(-m\) agree. Summing over \(m\ge1\) is legitimate since \(\sum_{j\ge1}
+j^{p-1}|q|^j/(1-|q|^j)\) converges. With \(\sigma_s(n)=\sum_{d\mid n,\,d>0}d^s\) we find
+\[
+         G_p(z)=a_p+\frac{2(2\pi\ii)^p}{(p-1)!}
+                         \sum_{n\ge1}\sigma_{p-1}(n)q^n .
+\]
+At \(w=0\), the constant, quadratic and quartic coefficients in~\eqref{eq:lattice} give
+\(a_2=\pi^2/3\), \(3a_4=\pi^4/15\), \(5a_6=2\pi^6/189\). Dividing the last display by
+\(a_p\) gives the integral series used above.
+\begin{align*}
+ E_2(q)&=1-24\sum_{n\ge1}\sigma_1(n)q^n,\\
+ E_4(q)&=1+240\sum_{n\ge1}\sigma_3(n)q^n,\qquad
+ E_6(q)=1-504\sum_{n\ge1}\sigma_5(n)q^n .
+\end{align*}
+
+In particular \(E_4^3=1+720q+O(q^2)\) and
+\(E_6^2=1-1008q+O(q^2)\). Their difference begins with \(1728q\),
+which accounts for the distinct initial orders in step~1.
+
+\clearpage
+
+\parthead{The correction term in weight two}\label{sec:two}
+
+\running{The correction in weight two}
+\aim{Find the extra term in the inversion law for \(E_2\).
+This is the term that allowed \(E_2^2\) to play a different role
+from \(E_4\) in step~1.}
+
+At weight two, \(z^{-2}G_2(-1/z)\) is the same lattice sum as \(G_2(z)\) with the order of
+summation reversed. The difference can be computed without rearranging any conditionally
+convergent sum.
+
+\topic{The difference of the two orders}
+In each sum truncate the outer index at absolute value \(K\). The common square
+\(|m|,|n|\le K\) cancels. The horizontal and vertical strips left over give
+\[
+ G_2(z)-z^{-2}G_2(-1/z)=I(z)-J(z),
+\]
+where
+\begin{align*}
+ I(z)&=\int_{-1}^1\int_{|v|>1}\frac{\dd v\,\dd u}{(zu+v)^2},&
+ J(z)&=\int_{-1}^1\int_{|u|>1}\frac{\dd u\,\dd v}{(zu+v)^2}.
+\end{align*}
+Indeed \(u=m/K,\ v=n/K\) converts each summand to \(K^{-2}(zu+v)^{-2}\). On bounded
+portions of the strips these are Riemann sums. Beyond absolute index \(TK\) in the
+unbounded coordinate, the lattice bound of Appendix~\ref{appendix} gives a tail of size at
+most
+\[
+      C_z(2K+1)\sum_{j>TK}j^{-2}=O_z(1/T)
+\]
+uniformly in \(K\). The integral tails satisfy the same estimate. Taking \(K\to\infty\)
+first and then \(T\to\infty\) proves the identity.
+
+\topic{Evaluating the correction}
+Integrate in the unbounded variable first and rename the remaining variable \(u\). This yields
+\[
+     I(z)=\int_{-1}^1\frac{2\,\dd u}{1-z^2u^2},\qquad
+     J(z)=\int_{-1}^1\frac{2\,\dd u}{z^2-u^2}.
+\]
+Both \(zI(z)\) and \(zJ(z)\) have derivative \(4/(1-z^2)\). To see this, differentiate
+under the integral, using
+\[
+   \partial_z\frac{2z}{1-z^2u^2}=\partial_u\frac{2u}{1-z^2u^2},\qquad
+   \partial_z\frac{2z}{z^2-u^2}=-\partial_u\frac{2u}{z^2-u^2}.
+\]
+The denominators stay away from zero locally on the upper half-plane for \(-1\le u\le1\).
+Hence \(z(I-J)\) is constant. At \(z=\ii\), the two integrals are \(\pi\) and \(-\pi\),
+respectively. It follows that
+\[
+         G_2(-1/z)=z^2G_2(z)-2\pi\ii z.
+\]
+Dividing by \(a_2=\pi^2/3\) gives precisely
+\[
+                 E_2(q')=z^2E_2(q)+12\theta z,
+                    \qquad \theta=\frac1{2\pi\ii}.
+\]
+The correction has two roles. Its factor \(\theta\) permits the common power
+in~\eqref{eq:transform}, and its nonzero coefficient \(12\) distinguishes the different
+replacement counts \(v\) in the independence argument on p.~\pageref{sec:dimension}.
+
+\clearpage
+
+\running{Formal verification and references}
+
+\section*{Formal verification}
+\addcontentsline{toc}{section}{Formal verification}
+The declaration \texttt{MixedPowers.transcendental\_e\_pi} proves the
+theorem in Lean~4.36.0 for \(a,b\in\Q\) with \(a\ne0\) or \(b\ne0\).
+The project also treats \(e\pi\), \(e/\pi\), and \(\pi/e\) separately.
+In \texttt{Eisenstein.lean} the Fourier expansions and transformation
+laws follow from general results in mathlib~\cite{mathlib}. The
+elementary derivations in Appendices~\ref{appendix} and~\ref{sec:two}
+are separate from the formalization.
+
+The ancillary files include the sources, pinned dependencies, build
+instructions, and verification transcript. \texttt{ArticleAudit.lean}
+checks axiom dependencies. \texttt{ArticleReplay.lean} replays the
+project declarations through Lean's kernel starting from the library imports.
+
+\topic{A guide to the formal proof}
+The following files give entry points into the formal argument. The
+steps are presented here in the order of the exposition.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Selected files in the Lean project\\
+\midrule
+Rational powers and the model & \texttt{Reduction}, \texttt{Derivatives}, \texttt{FirstCase}\\
+1.\ Matching powers & \texttt{Eisenstein}, \texttt{Columns}, \texttt{Family}, \texttt{Expansion}\\
+2.\ Limiting the common order & \texttt{Rows}, \texttt{Enlargement}, \texttt{Wronskian}, \texttt{Circle}, \texttt{Upper}\\
+3.\ Choosing an integer array & \texttt{Box}, \texttt{Packing}, \texttt{Table}, \texttt{Height}\\
+4.\ Forcing the zeros & \texttt{Saving}, \texttt{ShortArc}, \texttt{Certificate}, \texttt{Lower}\\
+Conclusion & \texttt{Parameters}, \texttt{MixedPowers}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Use of AI tools}
+OpenAI's ChatGPT and Codex assisted with developing and simplifying the
+argument, preparing the exposition and producing the Lean formalization.
+The formal checks were performed with Lean.
+
+\par\Needspace{9\baselineskip}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\setlength{\parsep}{0pt}\setlength{\itemsep}{2pt}
+\small
+\bibitem{Demailly}
+J.-P.~Demailly,
+\href{https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/geom_constr_print.pdf\#page=5}{\emph{Geometric constructions in relation with algebraic and transcendental numbers}},
+Euromath 2010, Bad Goisern, Austria, February 26, 2010.
+
+\bibitem{Hermite}
+C.~Hermite, \emph{Sur la fonction exponentielle},
+C. R. Acad. Sci. Paris \textbf{77} (1873), 18--24, 74--79, 226--233, 285--293.
+
+\bibitem{Lindemann}
+F.~Lindemann, \href{https://doi.org/10.1007/BF01446522}{\emph{Ueber die Zahl \(\pi\)}},
+Math. Ann. \textbf{20} (1882), 213--225.
+
+\bibitem{mathlib}
+The mathlib Community, \emph{The Lean mathematical library},
+in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs} (2020), 367--381.
+\href{https://arxiv.org/abs/1910.09336}{arXiv:1910.09336}.
+
+\bibitem{Nesterenko}
+Yu.~V.~Nesterenko,
+\href{https://doi.org/10.1070/SM1996v187n09ABEH000158}{\emph{Modular functions and transcendence questions}},
+Sb. Math. \textbf{187} (1996), no.~9, 1319--1348.
+
+\bibitem{Schanuel}
+OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf}{\emph{Schanuel's conjecture}},
+OpenAI Math Release, preprint, December 11, 2026.
+
+\bibitem{Waldschmidt}
+M.~Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/LaRechercheNov2005.pdf\#page=4}{\emph{La quadrature impossible du cercle}},
+La Recherche \textbf{392} (December 2005), 35--38.
+\end{thebibliography}
+\end{document}

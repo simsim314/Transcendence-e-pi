@@ -1,0 +1,6 @@
+lean/.lake/
+tex/*.aux
+tex/*.log
+tex/*.out
+tex/*.pdf
+tex/*.synctex.gz

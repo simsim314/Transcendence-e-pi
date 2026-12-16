@@ -1,0 +1,103 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking MixedPowers/Reduction
+Checking MixedPowers/Grouping
+Checking MixedPowers/Interpolation
+Checking MixedPowers/Arithmetic
+Checking MixedPowers/Derivatives
+Checking MixedPowers/Box
+Checking MixedPowers/Shift
+Checking MixedPowers/FirstBounds
+Checking MixedPowers/Zeros
+Checking MixedPowers/FirstCase
+Checking MixedPowers/Columns
+Checking MixedPowers/ShortArc
+Checking MixedPowers/Orbit
+Checking MixedPowers/Certificate
+Checking MixedPowers/Series
+Checking MixedPowers/Inversion
+Checking MixedPowers/AnalyticTest
+Checking MixedPowers/Eisenstein
+Checking MixedPowers/Packing
+Checking MixedPowers/Family
+Checking MixedPowers/Expansion
+Checking MixedPowers/Table
+Checking MixedPowers/Extract
+Checking MixedPowers/Growth
+Checking MixedPowers/Height
+Checking MixedPowers/Outer
+Checking MixedPowers/Saving
+Checking MixedPowers/Lower
+Checking MixedPowers/Parameters
+Checking MixedPowers/Rows
+Checking MixedPowers/Specialization
+Checking MixedPowers/Independence
+Checking MixedPowers/Enlargement
+Checking MixedPowers/Wronskian
+Checking MixedPowers/Cusp
+Checking MixedPowers/Orders
+Checking MixedPowers/Determinant
+Checking MixedPowers/Periodic
+Checking MixedPowers/ChainRule
+Checking MixedPowers/Action
+Checking MixedPowers/Circle
+Checking MixedPowers/Upper
+Checking MixedPowers
+Checking ArticleAudit
+MixedPowers.transcendental_e_pi (a b : ℚ) (hne : a ≠ 0 ∨ b ≠ 0) : Transcendental ℚ (Real.exp 1 ^ ↑a * Real.pi ^ ↑b)
+MixedPowers.transcendental_pi_mul_exp (r : ℚ) : Transcendental ℚ (Real.pi * Real.exp ↑r)
+MixedPowers.transcendental_e_div_pi : Transcendental ℚ (Real.exp 1 / Real.pi)
+MixedPowers.transcendental_pi_div_e : Transcendental ℚ (Real.pi / Real.exp 1)
+MixedPowers.transcendental_e_mul_pi : Transcendental ℚ (Real.exp 1 * Real.pi)
+MixedPowers.transcendental_pi : Transcendental ℚ Real.pi
+MixedPowers.FirstCase.transcendental_e : Transcendental ℚ (Real.exp 1)
+MixedPowers.FirstCase.transcendental_e_pow {a : ℚ} (ha : a ≠ 0) : Transcendental ℚ (Real.exp 1 ^ ↑a)
+'MixedPowers.transcendental_e_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.transcendental_pi_mul_exp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.transcendental_e_div_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.transcendental_pi_div_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.transcendental_e_mul_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.transcendental_pi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.FirstCase.transcendental_e' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.FirstCase.transcendental_e_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Arithmetic.integral_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Derivatives.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Derivatives.detects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Zeros.two_centers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.FirstBounds.entry_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.FirstBounds.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.FirstCase.choose_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.from_two_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Box.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Interpolation.prescribe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Interpolation.separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Columns.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Columns.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Columns.inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Grouping.sum_of_ranks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.ShortArc.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.ShortArc.coefficients_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.ShortArc.invert_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.ShortArc.no_early_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Eis.inv₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Eis.inv₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Eis.inv₆' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Fit.g_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Growth.from_algebraicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Rows.rank_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Specialization.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Enlargement.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Wron.nonvanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Cusp.originals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Cusp.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Det.adapted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Chain.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Action.modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Circle.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Upper.analytic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MixedPowers.Upper.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 44 audited declarations use only the allowed axioms.
+Checking ArticleReplay
+Inspected 2165 direct external references.
+Direct external theorems mentioning Transcendental in their type: 0.
+Replaying 640 declarations from 43 project modules.
+Replay accepted MixedPowers.transcendental_e_pi. Read 512 theorem entries including auxiliary lemmas.

@@ -1,0 +1,23 @@
+Title
+An elementary proof of the transcendence of $e^a\pi^b$ for rational exponents
+
+Authors
+Michael Simkin (Independent Researcher, Tbilisi, Georgia)
+
+Abstract
+We give an elementary proof that $e^a\pi^b$ is transcendental for rational $a,b$ with $(a,b)\ne(0,0)$. This includes $e\pi$, $e/\pi$ and $\pi/e$. The proof assumes undergraduate algebra and a first course in complex analysis. We begin with a proof for $e$ in which a nonzero integer derivative is forced to have absolute value less than one. For $\pi e^\lambda$ with $\lambda$ rational, the integers form an array of power series coefficients. We first bound how many initial columns can vanish. We then show that algebraicity would force more columns to vanish than this bound permits. The transformation laws of three Eisenstein series, derived here, connect the two arguments. The theorem follows from a stronger recent result. We claim no novelty for the theorem itself. Our contribution is an elementary proof designed to give advanced undergraduates a hands-on introduction to transcendence theory and modular forms.
+
+Comments
+21 pages. A guided proof for advanced undergraduates, with two self-contained appendices. Includes a Lean 4 formalization as ancillary material.
+
+Suggested primary category
+math.NT (Number Theory)
+
+MSC 2020
+11J81
+
+Submission files
+Use arxiv-submission.zip as the source upload. Its main.tex is the only
+TeX input. The anc/ArticleProof directory contains the formalization,
+the build instructions and the verification transcript. The PDF and this
+metadata sheet are separate for review and copying into the submission form.
